@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <title>利用規約 — MiniCalc</title>
+  <meta name="description" content="MiniCalc（電卓 プライベートボルト）の利用規約。サブスクリプション、自動更新、解約、広告、免責などについて。" />
+  <link rel="alternate" hreflang="ja" href="../terms/" />
+  <link rel="alternate" hreflang="en" href="./en/" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span>MiniCalc</span>
+    </a>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="./" class="active">JP</a>
+      <a href="./en/" hreflang="en">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Terms of Service</p>
+      <h1>利用規約</h1>
+      <p class="meta">最終更新日: 2026-05-05</p>
+    </div>
+
+    <nav class="toc" aria-label="目次">
+      <h2>目次</h2>
+      <ol>
+        <li><a href="#s1">総則・適用範囲</a></li>
+        <li><a href="#s2">用語の定義</a></li>
+        <li><a href="#s3">ライセンスの付与</a></li>
+        <li><a href="#s4">パスコード・暗号化に関するユーザーの責任</a></li>
+        <li><a href="#s5">サブスクリプション</a></li>
+        <li><a href="#s6">広告について</a></li>
+        <li><a href="#s7">禁止事項</a></li>
+        <li><a href="#s8">知的財産権</a></li>
+        <li><a href="#s9">免責事項・保証の否認</a></li>
+        <li><a href="#s10">責任の制限</a></li>
+        <li><a href="#s11">本規約の変更</a></li>
+        <li><a href="#s12">準拠法・管轄</a></li>
+        <li><a href="#s13">お問い合わせ</a></li>
+      </ol>
+    </nav>
+
+    <section class="legal" id="s1">
+      <h2><span class="num">1</span>総則・適用範囲</h2>
+      <p>本利用規約（以下「本規約」）は、iOSアプリ「MiniCalc - 電卓 プライベートボルト」（Bundle ID: <code>com.regasea.minicalc</code>、以下「本アプリ」）の利用条件を定めるものです。ユーザー（以下「お客様」）が本アプリをダウンロード・インストール・利用することで、本規約に同意したものとみなします。</p>
+      <p>本規約に加え、Apple Inc. の「Licensed Application End User License Agreement（LAEULA）」も本アプリに適用されます。本規約と LAEULA に矛盾がある場合、お客様にとってより保護的な条項が適用されます。</p>
+      <div class="callout">
+        Apple LAEULA: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">apple.com/legal/internet-services/itunes/dev/stdeula/</a>
+      </div>
+    </section>
+
+    <section class="legal" id="s2">
+      <h2><span class="num">2</span>用語の定義</h2>
+      <ul>
+        <li><strong>本アプリ</strong>: 「MiniCalc - 電卓 プライベートボルト」（iOS版）</li>
+        <li><strong>当社</strong>: 本アプリを提供する個人開発者</li>
+        <li><strong>プレミアム会員</strong>: 月額または年額のサブスクリプションを購入し、有効な期間にあるお客様</li>
+        <li><strong>ボルト</strong>: 本アプリ内で暗号化されて保存される写真・動画の保管領域</li>
+        <li><strong>パスコード</strong>: ボルトを解錠するためにオンボーディングで設定する4〜8桁の数字</li>
+        <li><strong>リカバリーコード</strong>: パスコードを忘れた際にリセットするための復旧用コード</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s3">
+      <h2><span class="num">3</span>ライセンスの付与</h2>
+      <p>当社はお客様に対し、本規約および LAEULA に従って、本アプリを個人的かつ非商用目的で利用する非独占的・非譲渡的・取消可能なライセンスを付与します。</p>
+    </section>
+
+    <section class="legal" id="s4">
+      <h2><span class="num">4</span>パスコード・暗号化に関するお客様の責任</h2>
+      <ul>
+        <li>パスコードおよびリカバリーコードはお客様自身の責任で安全に管理してください</li>
+        <li>本アプリは AES-256-GCM 暗号化を採用しており、暗号化キーはお客様の端末の Keychain に保存されます。当社はこれらのキーを保管・復元する手段を持ちません</li>
+        <li>パスコードを忘れ、リカバリーコードも喪失された場合、当社では復号できません</li>
+        <li>本アプリの設計上、<strong>パスコードを変更・リセットしてもボルト内の写真・動画は引き続き閲覧可能</strong>です（暗号化キーがパスコードから派生していないため）。ただし端末を初期化したり本アプリを削除した場合、Keychain 上のキーも失われ、ボルトデータは復号不能となります</li>
+        <li>iCloud バックアップを有効にしていない場合、デバイスを紛失または初期化するとデータは完全に失われます</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s5">
+      <h2><span class="num">5</span>サブスクリプション</h2>
+
+      <h3>5-1. プラン</h3>
+      <p>本アプリでは以下2種類の自動更新サブスクリプションを提供しています。具体的な価格はアプリ内の課金画面（Paywall）に表示される金額が常に最新であり優先します。</p>
+      <table>
+        <thead><tr><th>プラン</th><th>期間</th><th>無料トライアル</th></tr></thead>
+        <tbody>
+          <tr><td>Premium Monthly</td><td>1ヶ月</td><td>なし</td></tr>
+          <tr><td>Premium Annual</td><td>1年</td><td>初回ユーザーに3日間</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5-2. 自動更新</h3>
+      <ul>
+        <li>サブスクリプションは、各課金期間の終了の少なくとも24時間前までに自動更新を解除しない限り、自動的に更新されます</li>
+        <li>更新時の課金は、その時点でアプリ内に表示されているプランの料金に従います</li>
+        <li>無料トライアル付きプランの場合、トライアル期間終了の24時間前までに解約しないと、自動的に有料サブスクリプションへ移行し課金が発生します</li>
+      </ul>
+
+      <h3>5-3. 課金</h3>
+      <p>すべての課金は Apple ID に紐づく iTunes アカウントを通じて行われ、Apple のサーバー上で処理されます。当社はお客様のクレジットカード情報や決済情報を直接取り扱うことはありません。</p>
+
+      <h3>5-4. 解約方法</h3>
+      <ol>
+        <li>iOS の「設定」アプリを開く</li>
+        <li>画面上部の「[ご自身の名前]」をタップ</li>
+        <li>「サブスクリプション」をタップ</li>
+        <li>「MiniCalc」を選択し、「サブスクリプションをキャンセル」をタップ</li>
+      </ol>
+      <p>解約は次回更新日の24時間前までに行ってください。すでに支払い済みの期間の払い戻しは行われませんが、有効期間の終了まで Premium 機能をご利用いただけます。</p>
+
+      <h3>5-5. 払い戻し</h3>
+      <p>払い戻しは Apple のポリシーに従います。詳細は <a href="https://support.apple.com/ja-jp/HT204084" target="_blank" rel="noopener">Apple のサポートページ</a> をご参照ください。当社が直接払い戻しを行うことはできません。</p>
+
+      <h3>5-6. 購入の復元</h3>
+      <p>同一の Apple ID であれば、機種変更や再インストール後にアプリ内の「購入を復元」ボタンから Premium 権利を復元できます。</p>
+
+      <h3>5-7. プラン内容の変更</h3>
+      <p>当社は将来のサブスクリプション内容、価格、機能、トライアル期間を変更する場合があります。既存契約期間中の価格は変更されず、次回更新時から新価格が適用されます。重大な変更があった場合は事前に通知します。</p>
+    </section>
+
+    <section class="legal" id="s6">
+      <h2><span class="num">6</span>広告について</h2>
+      <ul>
+        <li>無料プランのお客様には Google AdMob 経由でバナー広告、インタースティシャル広告、リワード広告、アプリ起動時広告を表示する場合があります</li>
+        <li>Premium 会員には広告は表示されません</li>
+        <li>リワード広告を任意で視聴された場合、アプリ内ポイントが付与されます。リワードの条件・付与量はアプリ内表示が優先します</li>
+        <li>広告の取り扱い詳細は <a href="../privacy/">プライバシーポリシー</a> をご参照ください</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s7">
+      <h2><span class="num">7</span>禁止事項</h2>
+      <p>お客様は、本アプリの利用にあたり以下の行為を行ってはなりません。</p>
+      <ul>
+        <li>違法なコンテンツ（児童ポルノ、知的財産権を侵害する素材等）をボルトに保存する行為</li>
+        <li>本アプリのリバースエンジニアリング、逆コンパイル、改変、二次配布</li>
+        <li>本アプリのサーバーや第三者サービスに過度な負荷をかける行為</li>
+        <li>不正な手段でサブスクリプション権利を取得する行為</li>
+        <li>本アプリを用いて他者のプライバシー、肖像権、その他の権利を侵害する行為</li>
+        <li>その他、法令または公序良俗に反する行為</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s8">
+      <h2><span class="num">8</span>知的財産権</h2>
+      <p>本アプリおよび関連するソースコード、デザイン、商標、ロゴ、コンテンツに関する一切の知的財産権は当社または正当な権利者に帰属します。お客様がボルトに保存された写真・動画の権利は当然にお客様に帰属し、当社はこれらに対する権利を主張しません。</p>
+    </section>
+
+    <section class="legal" id="s9">
+      <h2><span class="num">9</span>免責事項・保証の否認</h2>
+      <ul>
+        <li>本アプリは「現状有姿（AS IS）」で提供され、商品性・特定目的適合性・非侵害性等のいかなる保証も行いません</li>
+        <li>暗号化はベストエフォートで実装されており、絶対的な安全を保証するものではありません。OS の脆弱性、デバイスの紛失、お客様の管理不備等によるデータ漏洩・喪失について当社は責任を負いません</li>
+        <li>第三者サービス（Google、Apple、RevenueCat など）の障害、仕様変更、サービス停止により本アプリの一部機能が利用できなくなった場合、当社は責任を負いません</li>
+        <li>App Store からのダウンロード・課金処理に関する障害については、Apple Inc. が定める条件に従います</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s10">
+      <h2><span class="num">10</span>責任の制限</h2>
+      <p>適用法令で許容される最大限の範囲において、当社の責任はお客様が直近12ヶ月間に本アプリの利用に対して支払った金額（無料利用の場合は1,000円）を上限とします。当社は、間接損害、特別損害、結果的損害、逸失利益について一切の責任を負いません。</p>
+    </section>
+
+    <section class="legal" id="s11">
+      <h2><span class="num">11</span>本規約の変更</h2>
+      <p>当社は必要に応じて本規約を変更することがあります。重要な変更がある場合は、本ページの最終更新日およびアプリ内通知でお知らせします。変更後も本アプリのご利用を継続された場合、変更後の規約に同意いただいたものとみなします。</p>
+    </section>
+
+    <section class="legal" id="s12">
+      <h2><span class="num">12</span>準拠法・管轄</h2>
+      <p>本規約は日本法に準拠して解釈されます。本アプリに関連して当社とお客様との間で生じた紛争については、当社所在地を管轄する地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+    </section>
+
+    <section class="legal" id="s13">
+      <h2><span class="num">13</span>お問い合わせ</h2>
+      <p>本規約に関するお問い合わせは下記までお願いいたします。</p>
+      <p>メール: <code>[SUPPORT_EMAIL]</code></p>
+      <div class="callout warn">
+        ※ メールアドレスは公開準備中です。確定後に本ページとアプリ内設定画面の両方を更新します。
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="links">
+      <a href="../">トップ</a>
+      <a href="../privacy/">プライバシーポリシー</a>
+      <a href="./en/">English</a>
+    </div>
+    <div>© 2026 MiniCalc · 最終更新: 2026-05-05</div>
+  </footer>
+</body>
+</html>

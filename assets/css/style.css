@@ -1,0 +1,485 @@
+/* MiniCalc Legal — calculator-vault aesthetic */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #FFFFFF;
+  --surface: #F2F2F7;
+  --surface-elevated: #E5E5EA;
+  --text-primary: #000000;
+  --text-secondary: #3C3C43;
+  --text-tertiary: #6D6D72;
+  --divider: rgba(0, 0, 0, 0.12);
+  --accent: #34C759;
+  --accent-warm: #FF9F0A;
+  --danger: #FF3B30;
+  --display: #1C1C1E;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(0, 0, 0, 0.08);
+
+  --radius-button: 999px;
+  --radius-card: 18px;
+
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+    sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, "Roboto Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1C1C1E;
+    --surface-elevated: #2C2C2E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #EBEBF5;
+    --text-tertiary: #8E8E93;
+    --divider: rgba(255, 255, 255, 0.12);
+    --display: #1C1C1E;
+
+    --glass-bg: rgba(28, 28, 30, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+a:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* ----------- Header (Liquid Glass sticky) ----------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+  border: none;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  box-shadow: 0 2px 6px rgba(52, 199, 89, 0.4);
+}
+
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border-radius: var(--radius-button);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.lang-switch a {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-button);
+  color: var(--text-tertiary);
+  border: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lang-switch a.active {
+  background: var(--accent);
+  color: #000;
+}
+.lang-switch a:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+/* ----------- Main layout ----------- */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+
+/* ----------- Display-style hero (calculator screen) ----------- */
+.hero {
+  margin-bottom: 56px;
+  padding: 32px 28px;
+  border-radius: var(--radius-card);
+  background: var(--display);
+  color: #FFFFFF;
+  text-align: right;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(52, 199, 89, 0.08), transparent 60%);
+  pointer-events: none;
+}
+.hero .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: clamp(38px, 8vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+.hero .meta {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono);
+}
+
+/* ----------- Table of contents ----------- */
+.toc {
+  margin: 0 0 56px;
+  padding: 24px 28px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+}
+.toc h2 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+  display: grid;
+  gap: 6px;
+}
+.toc li {
+  counter-increment: toc;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+}
+.toc li::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  min-width: 28px;
+}
+.toc a {
+  color: var(--text-primary);
+  border-bottom: none;
+}
+.toc a:hover {
+  color: var(--accent);
+}
+
+/* ----------- Section with calculator-button-style number badge ----------- */
+section.legal {
+  margin: 48px 0;
+  scroll-margin-top: 80px;
+}
+section.legal h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 16px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+section.legal h2 .num {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-button);
+  background: var(--surface-elevated);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  user-select: none;
+  transition: transform 0.08s ease, background 0.08s ease;
+}
+section.legal h2 .num:active,
+section.legal h2:active .num {
+  transform: scale(0.92);
+  background: var(--accent);
+  color: #000;
+}
+
+section.legal h3 {
+  margin: 28px 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+section.legal p,
+section.legal li {
+  color: var(--text-secondary);
+  font-size: 15.5px;
+}
+
+section.legal ul,
+section.legal ol {
+  padding-left: 24px;
+}
+
+section.legal code,
+section.legal kbd {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+section.legal .callout {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  font-size: 14.5px;
+  color: var(--text-secondary);
+}
+section.legal .callout.warn {
+  border-left-color: var(--accent-warm);
+}
+
+section.legal table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+section.legal th,
+section.legal td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+  vertical-align: top;
+}
+section.legal th {
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+/* ----------- Footer ----------- */
+.site-footer {
+  margin-top: 96px;
+  padding: 32px 24px 48px;
+  border-top: 1px solid var(--divider);
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+.site-footer .links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.site-footer .links a {
+  color: var(--text-tertiary);
+  border: none;
+}
+.site-footer .links a:hover {
+  color: var(--accent);
+}
+
+/* ----------- Landing page-only ----------- */
+.landing-hero {
+  text-align: center;
+  margin: 80px auto 64px;
+  max-width: 640px;
+}
+.landing-hero .badge {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.landing-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.landing-hero p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text-tertiary);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 48px 0;
+}
+.doc-card {
+  display: block;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.doc-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+.doc-card .label {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.doc-card h3 {
+  margin: 4px 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.doc-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+/* ----------- 404 ----------- */
+.page-404 {
+  text-align: center;
+  margin: 120px auto;
+  max-width: 480px;
+}
+.page-404 .display {
+  font-family: var(--font-mono);
+  font-size: 96px;
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  line-height: 1;
+  margin: 0;
+}
+.page-404 h1 {
+  margin: 24px 0 12px;
+  font-size: 24px;
+  font-weight: 600;
+}
+.page-404 p {
+  color: var(--text-tertiary);
+  margin: 0 0 32px;
+}
+
+/* ----------- Reduced motion ----------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ----------- Mobile tweaks ----------- */
+@media (max-width: 600px) {
+  .site-header {
+    padding: 12px 16px;
+  }
+  main {
+    padding: 32px 18px 64px;
+  }
+  .hero {
+    padding: 24px 20px;
+  }
+  section.legal h2 {
+    font-size: 20px;
+    gap: 12px;
+  }
+  section.legal h2 .num {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+  .toc {
+    padding: 18px 20px;
+  }
+}

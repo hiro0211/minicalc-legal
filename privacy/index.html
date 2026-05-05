@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <title>プライバシーポリシー — MiniCalc</title>
+  <meta name="description" content="MiniCalc（電卓 プライベートボルト）のプライバシーポリシー。収集する情報、第三者SDK、GDPR / CCPA / ATT への対応を記載しています。" />
+  <link rel="alternate" hreflang="ja" href="../privacy/" />
+  <link rel="alternate" hreflang="en" href="./en/" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span>MiniCalc</span>
+    </a>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="./" class="active">JP</a>
+      <a href="./en/" hreflang="en">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Privacy Policy</p>
+      <h1>プライバシー<br />ポリシー</h1>
+      <p class="meta">最終更新日: 2026-05-05</p>
+    </div>
+
+    <nav class="toc" aria-label="目次">
+      <h2>目次</h2>
+      <ol>
+        <li><a href="#s1">はじめに / 適用範囲</a></li>
+        <li><a href="#s2">収集する情報</a></li>
+        <li><a href="#s3">情報の利用目的</a></li>
+        <li><a href="#s4">第三者サービス・SDK</a></li>
+        <li><a href="#s5">App Tracking Transparency</a></li>
+        <li><a href="#s6">EEA・UK ユーザー（GDPR）</a></li>
+        <li><a href="#s7">米国カリフォルニア州ユーザー（CCPA / CPRA）</a></li>
+        <li><a href="#s8">子どものプライバシー</a></li>
+        <li><a href="#s9">データ保管期間と削除方法</a></li>
+        <li><a href="#s10">セキュリティ</a></li>
+        <li><a href="#s11">国外移転</a></li>
+        <li><a href="#s12">ポリシーの改定</a></li>
+        <li><a href="#s13">お問い合わせ</a></li>
+      </ol>
+    </nav>
+
+    <section class="legal" id="s1">
+      <h2><span class="num">1</span>はじめに / 適用範囲</h2>
+      <p>本プライバシーポリシー（以下「本ポリシー」）は、iOSアプリ「MiniCalc - 電卓 プライベートボルト」（Bundle ID: <code>com.regasea.minicalc</code>、以下「本アプリ」）の取り扱いについて定めるものです。本アプリは個人開発者により提供されています。</p>
+      <p>本アプリをダウンロード・利用された時点で、本ポリシーに同意いただいたものとみなします。</p>
+    </section>
+
+    <section class="legal" id="s2">
+      <h2><span class="num">2</span>収集する情報</h2>
+
+      <h3>2-1. デバイス内にのみ保存される情報（外部送信なし）</h3>
+      <ul>
+        <li>ボルトに保存した写真・動画ファイル（AES-256-GCM で暗号化し、アプリの <code>Documents/Vault/</code> 配下に保存）</li>
+        <li>パスコードのハッシュおよびソルト（iOS Keychain、デバイスロック解除中のみアクセス可能な属性 <code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code> で保存）</li>
+        <li>リカバリーコードのハッシュおよびソルト（Keychain）</li>
+        <li>パスコードリセットの試行回数・ロックアウト時刻（Keychain）</li>
+        <li>侵入者検知機能で撮影された写真（プレミアム機能、デバイス内 <code>intruders/</code> 配下）</li>
+        <li>計算履歴・アプリ設定（UserDefaults）</li>
+      </ul>
+      <div class="callout">
+        ボルトに保存された写真・動画の<strong>中身</strong>は、開発者・第三者を含む弊社サーバーへ送信されることはありません。
+      </div>
+
+      <h3>2-2. ユーザーが明示的に許可した場合に送信される情報</h3>
+      <ul>
+        <li><strong>iCloud バックアップ</strong>: プレミアム会員かつユーザーがバックアップ機能を有効化した場合に限り、暗号化済みファイルを Apple の CloudKit プライベートデータベース（コンテナ <code>iCloud.com.regasea.minicalc</code>）へ送信します。暗号化キーは送信されず、デバイスの Keychain に留まります。</li>
+        <li><strong>サブスクリプション情報</strong>: アプリ内課金を行った場合、購入レシートが Apple および RevenueCat へ送信され、プレミアム権利状態の同期に使用されます。</li>
+      </ul>
+
+      <h3>2-3. 解析・広告のために自動的に収集される情報</h3>
+      <ul>
+        <li><strong>Firebase Analytics</strong>: 匿名化された使用状況イベント（オンボーディング進捗、Vault の解錠、Paywall の表示などの集計）</li>
+        <li><strong>Firebase Crashlytics</strong>: クラッシュ発生時のスタックトレース、デバイスモデル、OSバージョン</li>
+        <li><strong>Google Mobile Ads（AdMob）</strong>: 広告配信のために、IPアドレス、広告識別子（IDFA。ATT 許可時のみ）、広告イベント、デバイス情報が Google に送信されます</li>
+      </ul>
+
+      <h3>2-4. 収集しない情報</h3>
+      <ul>
+        <li>ボルトに保存された写真・動画の中身</li>
+        <li>パスコードや侵入者写真の平文</li>
+        <li>連絡先・通話履歴・SMS・位置情報</li>
+        <li>Apple ID、メールアドレス、氏名等の個人識別情報（ユーザーがお問い合わせメール等で自発的に提供する場合を除く）</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s3">
+      <h2><span class="num">3</span>情報の利用目的</h2>
+      <ul>
+        <li>本アプリの基本機能（暗号化保存・閲覧・iCloud 同期）の提供</li>
+        <li>クラッシュ解析および利用状況解析による品質改善</li>
+        <li>無料ユーザーへの広告配信（プレミアム会員には広告を表示しません）</li>
+        <li>サブスクリプションの有効性確認と権利同期</li>
+        <li>不正利用・規約違反の検知</li>
+        <li>お問い合わせへの対応</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s4">
+      <h2><span class="num">4</span>第三者サービス・SDK</h2>
+      <p>本アプリは以下の第三者サービスを利用しています。各サービスのプライバシーポリシーは下記リンクをご参照ください。</p>
+      <table>
+        <thead>
+          <tr><th>サービス</th><th>用途</th><th>主に取り扱う情報</th><th>提供元ポリシー</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google Mobile Ads（AdMob）</td>
+            <td>広告配信（バナー / インタースティシャル / リワード / アプリオープン）</td>
+            <td>IPアドレス、広告ID、デバイス情報、広告イベント</td>
+            <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
+          </tr>
+          <tr>
+            <td>Firebase Analytics（Google）</td>
+            <td>匿名利用状況解析</td>
+            <td>イベントログ、デバイスモデル、OSバージョン</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td>
+          </tr>
+          <tr>
+            <td>Firebase Crashlytics（Google）</td>
+            <td>クラッシュ解析</td>
+            <td>スタックトレース、端末情報</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td>
+          </tr>
+          <tr>
+            <td>RevenueCat</td>
+            <td>サブスクリプション状態管理</td>
+            <td>匿名ユーザーID、購入履歴、エンタイトルメント</td>
+            <td><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></td>
+          </tr>
+          <tr>
+            <td>Apple StoreKit / iCloud / CloudKit</td>
+            <td>課金処理 / バックアップ</td>
+            <td>購入レシート、暗号化済みデータ（バックアップ有効時のみ）</td>
+            <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="legal" id="s5">
+      <h2><span class="num">5</span>App Tracking Transparency（ATT）</h2>
+      <p>本アプリは Apple の App Tracking Transparency に対応しています。</p>
+      <ul>
+        <li>初回起動時、システムダイアログで「他社のアプリやウェブサイトを横断してあなたのアクティビティを追跡することを許可しますか？」と確認します</li>
+        <li>「許可しない」を選択された場合、IDFA は提供されず、トラッキング型の広告は配信されません（非パーソナライズ広告のみ表示）</li>
+        <li>同意状況はいつでも iOS の「設定」&nbsp;>&nbsp;「プライバシーとセキュリティ」&nbsp;>&nbsp;「トラッキング」から変更できます</li>
+        <li>ATT の判定が確定するまで、Google Mobile Ads SDK の初期化は行われません</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s6">
+      <h2><span class="num">6</span>EEA・UK ユーザー（GDPR）</h2>
+      <p>欧州経済領域（EEA）、英国、スイスにお住まいのユーザーには EU 一般データ保護規則（GDPR）または相当する地域法が適用されます。Google EU User Consent Policy に従い、必要な同意を取得します。</p>
+      <h3>6-1. 法的根拠</h3>
+      <ul>
+        <li>広告配信（パーソナライズ広告）: 同意（GDPR 6条1項a）</li>
+        <li>サブスクリプション処理: 契約の履行（GDPR 6条1項b）</li>
+        <li>クラッシュ解析・匿名利用状況解析: 正当な利益（GDPR 6条1項f）</li>
+      </ul>
+      <h3>6-2. データ主体の権利</h3>
+      <p>アクセス、訂正、削除、処理の制限、データポータビリティ、異議申立ての権利を有します。行使するには本ポリシー末尾のお問い合わせ先までご連絡ください。</p>
+    </section>
+
+    <section class="legal" id="s7">
+      <h2><span class="num">7</span>米国カリフォルニア州ユーザー（CCPA / CPRA）</h2>
+      <p>カリフォルニア州にお住まいのユーザーには CCPA / CPRA が適用されます。</p>
+      <ul>
+        <li>「販売 / 共有」の有無: 広告ID（IDFA）を AdMob 経由で第三者に共有することは、CCPA 上の「共有（cross-context behavioral advertising）」に該当する場合があります</li>
+        <li>オプトアウト方法: 前述の ATT を「許可しない」に設定するか、iOS の設定からトラッキング許可を取り消してください</li>
+        <li>本アプリは Global Privacy Control（GPC）信号を尊重します</li>
+        <li>金銭的対価を直接得るための個人情報の販売は行っていません</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s8">
+      <h2><span class="num">8</span>子どものプライバシー</h2>
+      <p>本アプリは13歳未満のお子様を対象としていません（COPPA 非該当）。13歳未満のお子様から意図せず情報を収集していたことが判明した場合、速やかに削除します。お心当たりのある場合はお問い合わせ先までご連絡ください。</p>
+    </section>
+
+    <section class="legal" id="s9">
+      <h2><span class="num">9</span>データ保管期間と削除方法</h2>
+      <ul>
+        <li><strong>デバイス内データ</strong>: 本アプリをアンインストールすると、ボルト内の写真・動画・パスコード・設定はすべて完全に削除されます</li>
+        <li><strong>iCloud バックアップ</strong>: iOS の「設定」&nbsp;>&nbsp;「[ご自身の名前]」&nbsp;>&nbsp;「iCloud」&nbsp;>&nbsp;「ストレージを管理」から MiniCalc のデータを個別に削除できます</li>
+        <li><strong>解析データ</strong>: Firebase の標準保存期間（最大14ヶ月）に従います</li>
+        <li><strong>サブスクリプション情報</strong>: Apple および RevenueCat 各社のポリシーに基づき保管されます</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s10">
+      <h2><span class="num">10</span>セキュリティ</h2>
+      <ul>
+        <li>ボルト内の写真・動画は <strong>AES-256-GCM</strong>（Apple CryptoKit）でファイル単位に暗号化されます</li>
+        <li>マスター鍵は iOS Keychain に <code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code> で保存され、デバイスのロック解除中のみアクセス可能です</li>
+        <li>外部通信はすべて HTTPS（TLS）です</li>
+        <li>ただし、いかなるシステムも完全な安全を保証するものではありません。デバイスの紛失や OS の脆弱性等のリスクをご理解の上ご利用ください</li>
+      </ul>
+    </section>
+
+    <section class="legal" id="s11">
+      <h2><span class="num">11</span>国外移転</h2>
+      <p>第三者サービス（Google、Apple、RevenueCat など）の利用に伴い、収集された情報は米国を含む日本国外のデータセンターで処理・保管される場合があります。各社は標準契約条項やデータ処理契約により適切な保護措置を講じています。</p>
+    </section>
+
+    <section class="legal" id="s12">
+      <h2><span class="num">12</span>ポリシーの改定</h2>
+      <p>法令変更や機能追加に伴い本ポリシーを改定することがあります。重大な変更がある場合は、アプリ内または本ページの最終更新日にて告知します。改定後も本アプリのご利用を継続された場合、改定後のポリシーに同意いただいたものとみなします。</p>
+    </section>
+
+    <section class="legal" id="s13">
+      <h2><span class="num">13</span>お問い合わせ</h2>
+      <p>本ポリシーに関するお問い合わせは下記までお願いいたします。</p>
+      <p>メール: <code>[SUPPORT_EMAIL]</code></p>
+      <div class="callout warn">
+        ※ メールアドレスは公開準備中です。確定後に本ページとアプリ内設定画面の両方を更新します。
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="links">
+      <a href="../">トップ</a>
+      <a href="../terms/">利用規約</a>
+      <a href="./en/">English</a>
+    </div>
+    <div>© 2026 MiniCalc · 最終更新: 2026-05-05</div>
+  </footer>
+</body>
+</html>
